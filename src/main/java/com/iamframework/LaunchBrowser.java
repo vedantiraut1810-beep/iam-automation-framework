@@ -1,13 +1,14 @@
 package com.iamframework;
 
 import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.chrome.ChromeDriver;
+
+import com.iamframework.driver.DriverFactory;
 import com.iamframework.pages.LoginPage;
 import com.iamframework.pages.SecureAreaPage;
 
 public class LaunchBrowser {
     public static void main(String[] args) {
-       WebDriver driver = new ChromeDriver();
+       WebDriver driver = DriverFactory.getDriver();
        driver.get("https://the-internet.herokuapp.com/login");
 
     LoginPage loginPage = new LoginPage(driver);
@@ -35,8 +36,11 @@ public class LaunchBrowser {
     else{
         System.out.println("Fail");
     }
+      DriverFactory.quitDriver();
     
 }
+
+  
     }
 
 
