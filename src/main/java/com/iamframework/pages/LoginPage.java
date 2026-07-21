@@ -2,6 +2,8 @@ package com.iamframework.pages;
 
 import org.openqa.selenium.WebDriver;
 
+import com.iamframework.base.BasePage;
+
 import org.openqa.selenium.By;
 
 public class LoginPage extends BasePage {

@@ -1,4 +1,4 @@
-package com.iamframework.pages;
+package com.iamframework.base;
 
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.By;
