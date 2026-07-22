@@ -5,6 +5,7 @@ import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.edge.EdgeDriver;
 import org.openqa.selenium.firefox.FirefoxDriver;
 import com.iamframework.config.ConfigReader;
+import java.time.Duration;
 
 public class DriverFactory {
 
@@ -25,6 +26,11 @@ public class DriverFactory {
                 default : throw new IllegalArgumentException("Invalid browser name:"+browser);
 
             }
+        
+        driver.manage().window().maximize();
+        driver.manage().deleteAllCookies();
+        driver.manage().timeouts().
+        implicitlyWait(Duration.ofSeconds(Long.parseLong(ConfigReader.getProperty("implicitWait"))));
         }
         return driver;
     }
