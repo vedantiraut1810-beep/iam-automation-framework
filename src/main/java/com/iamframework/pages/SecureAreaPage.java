@@ -8,18 +8,21 @@ import org.openqa.selenium.By;
 
 public class SecureAreaPage extends BasePage{
 
+      private By successMessage = By.id("flash");
+      private By logoutButton = By.cssSelector("a[href='/logout']");
+
     public SecureAreaPage(WebDriver driver){
         super(driver);
     }
 
     public String getSuccessMessage(){
-       return getText(By.id("flash"));
+       return getText(successMessage);
     }
 
-    public String logoutButtonLocator="a[href='/logout']";
+   
 
-    public void clickLogoutButton(){
-        driver.findElement(By.cssSelector(logoutButtonLocator)).click();
+    public void logout(){
+        click(logoutButton);
 
     }
 
