@@ -27,7 +27,6 @@ public class BasePage {
 
     public String getText(By locator){
         waitUtils.waitForVisibility(locator);
-        driver.findElement(locator).clear();
         return driver.findElement(locator).getText();
     }
 
