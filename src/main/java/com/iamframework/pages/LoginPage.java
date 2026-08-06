@@ -5,12 +5,16 @@ import org.openqa.selenium.WebDriver;
 import com.iamframework.base.BasePage;
 
 import org.openqa.selenium.By;
+import org.apache.logging.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
 
 public class LoginPage extends BasePage {
 
     public LoginPage(WebDriver driver){
         super(driver);
     }   
+
+    private static final Logger logger = LogManager.getLogger(LoginPage.class);
 
     private By username= By.id("username");
     private By password=By.id("password");
@@ -19,18 +23,18 @@ public class LoginPage extends BasePage {
 
     public void enterUsername(String usernameValue){
         type(username,usernameValue);
-        System.out.println("Entering username: "+ usernameValue);
+        logger.info("Entering username");
         
     }
 
     public void enterPassword(String passwordValue){
         type(password,passwordValue);
-        System.out.println("Entering password:"+passwordValue);    
+        logger.info("Entering password");    
     }
 
     public void clickLoginButton(){
     click(loginButton);
-        System.out.println("Clicking on Login Button");
+        logger.info("Clicking on Login Button");
     }
 
     public void login(String usernameValue, String passwordValue){
