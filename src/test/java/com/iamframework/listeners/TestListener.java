@@ -7,12 +7,20 @@ import com.iamframework.driver.DriverFactory;
 import com.iamframework.utils.ScreenShotUtils;
 
 import org.testng.ITestContext;
+import com.aventstack.extentreports.ExtentReports;
+import com.aventstack.extentreports.ExtentTest;
+import com.iamframework.reports.ExtentManager;
 
 public class TestListener implements ITestListener {
+
+    private static ExtentReports extent = ExtentManager.getInstance();
+    private static ExtentTest test;
 
     @Override
     public void onTestStart(ITestResult result){
         System.out.println("Test started: "+ result.getName());
+        test = ExtentManager.createTest(result.getName());
+
 
     }
 
