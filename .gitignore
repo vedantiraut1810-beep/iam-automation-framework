@@ -22,3 +22,7 @@ Thumbs.db
 
 screenshots/
 *.log
+
+# Reports
+test-output/
+

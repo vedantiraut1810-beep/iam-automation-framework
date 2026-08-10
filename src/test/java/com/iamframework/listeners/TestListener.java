@@ -27,12 +27,14 @@ public class TestListener implements ITestListener {
     @Override
     public void onTestSuccess(ITestResult result){
         System.out.println("Test passed:"+ result.getName());
+        test.pass("Test passed");
     }
 
     @Override
     public void onTestFailure(ITestResult result) {
 
     System.out.println("Test Failed : " + result.getName());
+    test.fail(result.getThrowable());
 
     ScreenShotUtils screenshotUtils =
             new ScreenShotUtils(DriverFactory.getDriver());
@@ -40,6 +42,7 @@ public class TestListener implements ITestListener {
     try {
 
         String path = screenshotUtils.takeScreenshot(result.getName());
+        test.addScreenCaptureFromPath(path);
 
         System.out.println("Screenshot saved at : " + path);
 
@@ -59,6 +62,8 @@ public class TestListener implements ITestListener {
 
     @Override
     public void onFinish(ITestContext context){
+        System.out.println("Flushing Report...");
+        extent.flush();
         System.out.println("Execution Completed");
     }
 

@@ -13,10 +13,16 @@ public class ExtentManager {
 
         if (extent == null) {
 
-            ExtentSparkReporter spark =
-                    new ExtentSparkReporter("test-output/ExtentReport.html");
+            String reportPath = System.getProperty("user.dir")
+        + "/test-output/ExtentReport.html";
 
+System.out.println("Report Path : " + reportPath);
+
+ExtentSparkReporter spark =
+        new ExtentSparkReporter(reportPath);
             extent = new ExtentReports();
+
+            System.out.println("Extent Report Initialized");
 
             extent.attachReporter(spark);
 
