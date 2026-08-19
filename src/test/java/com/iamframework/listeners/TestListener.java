@@ -4,12 +4,12 @@ import org.testng.ITestListener;
 import org.testng.ITestResult;
 
 import com.iamframework.driver.DriverFactory;
+import com.iamframework.reports.ExtentManager;
 import com.iamframework.utils.ScreenShotUtils;
 
 import org.testng.ITestContext;
 import com.aventstack.extentreports.ExtentReports;
 import com.aventstack.extentreports.ExtentTest;
-import com.iamframework.reports.ExtentManager;
 
 public class TestListener implements ITestListener {
 
